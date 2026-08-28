@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Alyz Project</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+    --bg:#050505;
+    --panel:rgba(255,255,255,.055);
+    --panel2:rgba(255,255,255,.075);
+    --line:rgba(255,255,255,.11);
+    --text:#f5f5f7;
+    --muted:#8e8e93;
+    --white:#fff;
+    --shadow:0 25px 80px rgba(0,0,0,.55);
+    --radius:24px;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 20% 0%,rgba(255,255,255,.08),transparent 30%),
+        radial-gradient(circle at 90% 90%,rgba(255,255,255,.045),transparent 30%),
+        var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",sans-serif;
+    overflow-x:hidden;
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* ================= LOGIN ================= */
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:24px;
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+    padding:34px;
+    border:1px solid var(--line);
+    border-radius:32px;
+    background:rgba(15,15,15,.67);
+    backdrop-filter:blur(30px);
+    -webkit-backdrop-filter:blur(30px);
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+}
+
+.login-card:before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(255,255,255,.07);
+    filter:blur(65px);
+    top:-100px;
+    right:-70px;
+}
+
+.brand{
+    position:relative;
+    margin-bottom:32px;
+}
+
+.brand small{
+    color:var(--muted);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:11px;
+}
+
+.brand h1{
+    margin-top:9px;
+    font-size:35px;
+    letter-spacing:-1.8px;
+}
+
+.brand p{
+    color:var(--muted);
+    margin-top:8px;
+    font-size:14px;
+}
+
+.field{
+    margin-bottom:15px;
+}
+
+.field label{
+    display:block;
+    font-size:12px;
+    color:#a1a1a6;
+    margin:0 0 8px 4px;
+}
+
+.input{
+    width:100%;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.045);
+    color:var(--text);
+    border-radius:16px;
+    padding:15px 16px;
+    outline:none;
+    transition:.25s;
+}
+
+.input:focus{
+    border-color:rgba(255,255,255,.38);
+    background:rgba(255,255,255,.07);
+}
+
+.primary{
+    width:100%;
+    margin-top:7px;
+    border:0;
+    border-radius:17px;
+    padding:15px;
+    color:#050505;
+    background:#fff;
+    font-weight:700;
+    transition:.25s;
+}
+
+.primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(255,255,255,.12);
+}
+
+.login-foot{
+    color:#666;
+    text-align:center;
+    font-size:11px;
+    margin-top:22px;
+}
+
+/* ================= APP ================= */
+
+#app{
+    min-height:100vh;
+}
+
+.topbar{
+    height:74px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 24px;
+    border-bottom:1px solid var(--line);
+    background:rgba(5,5,5,.7);
+    backdrop-filter:blur(24px);
+    position:sticky;
+    top:0;
+    z-index:30;
+}
+
+.top-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.menu-btn{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    color:#fff;
+    background:rgba(255,255,255,.045);
+    font-size:20px;
+}
+
+.top-title{
+    font-weight:700;
+    letter-spacing:-.5px;
+}
+
+.top-sub{
+    font-size:10px;
+    color:var(--muted);
+    margin-top:2px;
+}
+
+.status{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 15px rgba(255,255,255,.7);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:285px;
+    z-index:60;
+    padding:25px;
+    background:rgba(10,10,10,.9);
+    border-right:1px solid var(--line);
+    backdrop-filter:blur(35px);
+    transform:translateX(-105%);
+    transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.sidebar.open{
+    transform:translateX(0);
+}
+
+.sidebar-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
+}
+
+.close-menu{
+    border:0;
+    background:none;
+    color:#aaa;
+    font-size:24px;
+}
+
+.nav{
+    display:grid;
+    gap:9px;
+}
+
+.nav button{
+    text-align:left;
+    border:1px solid transparent;
+    border-radius:16px;
+    padding:14px;
+    color:#aaa;
+    background:transparent;
+}
+
+.nav button:hover,
+.nav button.active{
+    color:#fff;
+    border-color:var(--line);
+    background:var(--panel);
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:50;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+}
+
+.overlay.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* ================= CONTENT ================= */
+
+main{
+    width:min(100%,1100px);
+    margin:auto;
+    padding:30px 20px 80px;
+}
+
+.page{
+    animation:pageIn .35s ease;
+}
+
+@keyframes pageIn{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:none}
+}
+
+.hero{
+    margin-bottom:22px;
+}
+
+.eyebrow{
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.hero h2{
+    font-size:36px;
+    letter-spacing:-1.8px;
+    margin-top:6px;
+}
+
+.hero p{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+/* video */
+
+.video-card{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:var(--radius);
+    padding:10px;
+    box-shadow:0 20px 60px rgba(255,255,255,.025);
+    margin-bottom:18px;
+}
+
+.video-wrap{
+    aspect-ratio:16/9;
+    overflow:hidden;
+    border-radius:18px;
+    background:#000;
+    position:relative;
+}
+
+.video-wrap video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    pointer-events:none;
+}
+
+.video-overlay{
+    position:absolute;
+    inset:0;
+    box-shadow:inset 0 0 60px rgba(255,255,255,.06);
+    pointer-events:none;
+}
+
+/* cards */
+
+.card{
+    border:1px solid var(--line);
+    background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    margin-bottom:18px;
+}
+
+.card-title{
+    font-weight:700;
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.card-desc{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.mode-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.mode{
+    padding:15px;
+    border-radius:17px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.035);
+    color:#aaa;
+    text-align:left;
+    transition:.2s;
+}
+
+.mode strong{
+    display:block;
+    color:#fff;
+    margin-bottom:4px;
+}
+
+.mode span{
+    font-size:11px;
+    color:#777;
+}
+
+.mode.selected{
+    background:#fff;
+    color:#111;
+    border-color:#fff;
+}
+
+.mode.selected strong,
+.mode.selected span{
+    color:#111;
+}
+
+.target-wrap{
+    margin-top:14px;
+}
+
+.attack{
+    margin-top:15px;
+    width:100%;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:17px;
+    padding:15px;
+    color:#050505;
+    background:#fff;
+    font-weight:700;
+}
+
+.notice{
+    margin-top:13px;
+    padding:12px 14px;
+    border-radius:14px;
+    background:rgba(255,255,255,.035);
+    color:#777;
+    font-size:11px;
+    line-height:1.6;
+}
+
+/* ================= PROFILE ================= */
+
+.profile-head{
+    display:flex;
+    align-items:center;
+    gap:17px;
+    padding-bottom:22px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:20px;
+}
+
+.avatar{
+    width:66px;
+    height:66px;
+    border-radius:21px;
+    display:grid;
+    place-items:center;
+    background:#fff;
+    color:#000;
+    font-size:24px;
+    font-weight:800;
+}
+
+.profile-name{
+    font-size:20px;
+    font-weight:700;
+}
+
+.profile-label{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:3px;
+}
+
+.password-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.password-value{
+    color:#aaa;
+    font-family:monospace;
+}
+
+.eye{
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:#fff;
+    border-radius:12px;
+    padding:8px 12px;
+}
+
+/* ================= SHADER ================= */
+
+.shader-preview{
+    aspect-ratio:16/9;
+    overflow:hidden;
+    border-radius:20px;
+    position:relative;
+    background:
+        radial-gradient(circle at 50% 50%,rgba(255,255,255,.18),transparent 15%),
+        #050505;
+    border:1px solid var(--line);
+    box-shadow:inset 0 0 70px rgba(255,255,255,.05);
+}
+
+.shader-preview:before,
+.shader-preview:after{
+    content:"";
+    position:absolute;
+    width:45%;
+    height:180%;
+    left:28%;
+    top:-40%;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:50%;
+    animation:spin 8s linear infinite;
+}
+
+.shader-preview:after{
+    animation-direction:reverse;
+    animation-duration:11s;
+    transform:rotate(60deg);
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+.pairing{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.pairing .input{
+    text-align:center;
+    letter-spacing:3px;
+    font-weight:700;
+}
+
+/* ================= INFO ================= */
+
+.info-title{
+    font-size:29px;
+    letter-spacing:-1px;
+    margin-bottom:12px;
+}
+
+.info-text{
+    color:#999;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.info-text strong{
+    color:#fff;
+}
+
+/* ================= MODAL ================= */
+
+.modal-layer{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:blur(12px);
+    z-index:100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-layer.show{
+    display:flex;
+}
+
+.modal{
+    width:min(100%,390px);
+    background:rgba(20,20,20,.92);
+    border:1px solid var(--line);
+    border-radius:27px;
+    padding:26px;
+    box-shadow:0 30px 100px rgba(0,0,0,.7);
+    animation:modalIn .25s ease;
+    position:relative;
+}
+
+@keyframes modalIn{
+    from{opacity:0;transform:scale(.94)}
+    to{opacity:1;transform:scale(1)}
+}
+
+.modal-close{
+    position:absolute;
+    top:14px;
+    right:15px;
+    width:34px;
+    height:34px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+    color:#aaa;
+    border-radius:11px;
+}
+
+.modal h3{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.modal p{
+    color:#999;
+    line-height:1.6;
+    font-size:13px;
+}
+
+.modal-action{
+    margin-top:20px;
+    width:100%;
+    border:0;
+    border-radius:14px;
+    padding:13px;
+    background:#fff;
+    color:#000;
+    font-weight:700;
+}
+
+/* loading */
+
+#loadingPage{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:#000;
+    display:none;
+}
+
+#loadingPage.show{
+    display:block;
+}
+
+.loading-video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.skip{
+    position:absolute;
+    top:20px;
+    right:20px;
+    z-index:3;
+    padding:11px 17px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.18);
+    color:#fff;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(15px);
+}
+
+/* footer */
+
+footer{
+    text-align:center;
+    color:#555;
+    font-size:11px;
+    padding:30px 0;
+}
+
+/* responsive */
+
+@media(max-width:600px){
+    .topbar{
+        padding:0 16px;
+    }
+
+    main{
+        padding:24px 14px 60px;
+    }
+
+    .hero h2{
+        font-size:30px;
+    }
+
+    .card{
+        padding:17px;
+    }
+
+    .mode-grid{
+        grid-template-columns:1fr;
+    }
+
+    .login-card{
+        padding:27px 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<section id="loginPage">
+
+    <div class="login-card">
+
+        <div class="brand">
+            <small>Private Interface</small>
+            <h1>Alyz Project</h1>
+            <p>Educational control interface</p>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="field">
+                <label>Username</label>
+                <input
+                    id="username"
+                    class="input"
+                    type="text"
+                    autocomplete="username"
+                    placeholder="Masukkan username"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input
+                    id="password"
+                    class="input"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Masukkan password"
+                    required
+                >
+            </div>
+
+            <button class="primary" type="submit">
+                Masuk
+            </button>
+
+        </form>
+
+        <div class="login-foot">
+            Secure local interface
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= APP ================= -->
+
+<section id="app" class="hidden">
+
+    <header class="topbar">
+
+        <div class="top-left">
+
+            <button class="menu-btn" id="openMenu">
+                &#9776;
+            </button>
+
+            <div>
+                <div class="top-title">Alyz Project</div>
+                <div class="top-sub">Educational Interface</div>
+            </div>
+
+        </div>
+
+        <div class="status"></div>
+
+    </header>
+
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-head">
+            <strong>Alyz Project</strong>
+            <button class="close-menu" id="closeMenu">&times;</button>
+        </div>
+
+        <nav class="nav">
+
+            <button data-page="dashboard" class="active">
+                Dashboard
+            </button>
+
+            <button data-page="profile">
+                Profil
+            </button>
+
+            <button data-page="shader">
+                Shader
+            </button>
+
+            <button data-page="info">
+                Info Web
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+
+    <main>
+
+        <!-- DASHBOARD -->
+
+        <section class="page" id="dashboard">
+
+            <div class="hero">
+                <div class="eyebrow">Control Center</div>
+                <h2>Alyz Project</h2>
+                <p>Web Bug digital CayberAttack</p>
+            </div>
+
+            <div class="video-card">
+
+                <div class="video-wrap">
+
+                    <!-- Ganti src dengan file video lokal milik sendiri -->
+                    <video
+                        id="dashboardVideo"
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        disablepictureinpicture
+                    >
+                        <source src="animasi.mp4" type="video/mp4">
+                    </video>
+
+                    <div class="video-overlay"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-title">Attack Target</div>
+
+                <div class="card-desc">
+                    Masukkan nomer untuk menjalankan Attack BUG.
+                </div>
+
+                <input
+                    id="target"
+                    class="input"
+                    type="text"
+                    placeholder="Contoh: 628xxxxxxxxxx"
+                >
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-title">Attack Mode</div>
+
+                <div class="card-desc">
+                    Mode Attck Active By Alyz, Firebase.com.
+                </div>
+
+                <div class="mode-grid">
+
+                    <button class="mode selected" data-mode="Crash Android">
+                        <strong>Crash Android</strong>
+                        <span>Attack only</span>
+                    </button>
+
+                    <button class="mode" data-mode="Blank UI">
+                        <strong>Blank UI</strong>
+                        <span>Attack only</span>
+                    </button>
+
+                    <button class="mode" data-mode="Ban Group">
+                        <strong>Ban Group</strong>
+                        <span>Attack interface</span>
+                    </button>
+
+                    <button class="mode" data-mode="RAT">
+                        <strong>RAT</strong>
+                        <span>Attack placeholder</span>
+                    </button>
+
+                </div>
+
+                <div id="dynamicField" class="target-wrap"></div>
+
+                <button class="attack" id="simulate">
+                    Run Attack
+                </button>
+
+                <div class="notice">
+                    Mode ini tidak mengirim pesan, tidak melakukan ban,
+                    tidak merusak perangkat, dan tidak menjalankan malware.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+
+        <section class="page hidden" id="profile">
+
+            <div class="hero">
+                <div class="eyebrow">Account</div>
+                <h2>Profil</h2>
+            </div>
+
+            <div class="card">
+
+                <div class="profile-head">
+
+                    <div class="avatar" id="avatar">
+                        A
+                    </div>
+
+                    <div>
+                        <div class="profile-name" id="profileUsername">
+                            Username
+                        </div>
+
+                        <div class="profile-label">
+                            Alyz Project Member
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="password-row">
+
+                    <div>
+                        <div class="profile-label">Password</div>
+                        <div class="password-value" id="passwordValue">
+                            ••••••••••
+                        </div>
+                    </div>
+
+                    <button class="eye" id="togglePassword">
+                        Tampilkan
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHADER -->
+
+        <section class="page hidden" id="shader">
+
+            <div class="hero">
+                <div class="eyebrow">Visual Engine</div>
+                <h2>Shader</h2>
+                <p>Animated visual preview.</p>
+            </div>
+
+            <div class="card">
+
+                <div class="shader-preview"></div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    Pairing Kode
+                </div>
+
+                <div class="card-desc">
+                    Kode dibuat secara lokal untuk kebutuhan Attack.
+                </div>
+
+                <div class="pairing">
+
+                    <input
+                        id="pairingCode"
+                        class="input"
+                        readonly
+                    >
+
+                    <button class="eye" id="newPair">
+                        Generate
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFO -->
+
+        <section class="page hidden" id="info">
+
+            <div class="hero">
+                <div class="eyebrow">About</div>
+                <h2>Info Web</h2>
+            </div>
+
+            <div class="card">
+
+                <div class="info-title">
+                    Alyz Project
+                </div>
+
+                <div class="info-text">
+
+                    <strong>Alyz Project</strong> adalah web yang
+                    dikembangkan oleh Alyz pada 28 Agustus 2026
+                    dengan konsep antarmuka berbasis web.
+
+                    <br><br>
+
+                    Website ini dibuat untuk kebutuhan
+                    <strong>edukasi dan demonstrasi UI</strong>.
+                    Seluruh fitur simulasi pada halaman ini tidak
+                    melakukan serangan atau tindakan terhadap
+                    perangkat maupun akun lain.
+
+                    <br><br>
+
+                    Gunakan project ini secara bertanggung jawab
+                    dan hanya untuk pembelajaran.
+
+                    <br><br>
+
+                    Follow <strong>@aizxstecu</strong> untuk update
+                    project edukasi berikutnya.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © Copyright by Alyz Project | @aizxstechu
+        </footer>
+
+    </main>
+
+</section>
+
+
+<!-- ================= MODAL ================= -->
+
+<div class="modal-layer" id="modalLayer">
+
+    <div class="modal">
+
+        <button class="modal-close" id="modalClose">
+            &times;
+        </button>
+
+        <h3 id="modalTitle">BERHASIL!!</h3>
+
+        <p id="modalText">
+            Attack berhasil dijalankan.
+        </p>
+
+        <button class="modal-action" id="modalAction">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= LOADING ================= -->
+
+<div id="loadingPage">
+
+    <video
+        id="loadingVideo"
+        class="loading-video"
+        autoplay
+        muted
+        playsinline
+    >
+        <!-- Ganti load.mp4 dengan video loading milik sendiri -->
+        <source src="load.mp4" type="video/mp4">
+    </video>
+
+    <button class="skip" id="skipLoading">
+        Skip
+    </button>
+
+</div>
+
+
+<script>
+/* =========================================
+   LOCAL CONFIG
+   ========================================= */
+
+const CONFIG = {
+
+    /* Ganti username/password demo di sini */
+    username: "Alyz",
+
+    password: "YA",
+
+    /*
+       Video dapat diganti dengan file lokal:
+       video.mp4
+       load.mp4
+    */
+
+};
+
+
+/* =========================================
+   ELEMENTS
+   ========================================= */
+
+const loginPage = document.getElementById("loginPage");
+const app = document.getElementById("app");
+const loadingPage = document.getElementById("loadingPage");
+
+const loginForm = document.getElementById("loginForm");
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+const modalLayer = document.getElementById("modalLayer");
+const modalTitle = document.getElementById("modalTitle");
+const modalText = document.getElementById("modalText");
+
+const targetInput = document.getElementById("target");
+const dynamicField = document.getElementById("dynamicField");
+
+const profileUsername = document.getElementById("profileUsername");
+const passwordValue = document.getElementById("passwordValue");
+
+let currentPasswordVisible = false;
+let selectedMode = "Crash Android";
+
+
+/* =========================================
+   LOGIN
+   ========================================= */
+
+loginForm.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    if(
+        username === CONFIG.username &&
+        password === CONFIG.password
+    ){
+
+        profileUsername.textContent = username;
+        passwordValue.textContent = "••••••••••";
+
+        loginPage.classList.add("hidden");
+        loadingPage.classList.add("show");
+
+        const loadingVideo =
+            document.getElementById("loadingVideo");
+
+        loadingVideo.play().catch(()=>{});
+
+        setTimeout(function(){
+
+            loadingPage.classList.remove("show");
+            app.classList.remove("hidden");
+
+        },5000);
+
+    }else{
+
+        showModal(
+            "Password salah",
+            "Username atau password yang dimasukkan tidak sesuai."
+        );
+
+    }
+
+});
+
+
+/* =========================================
+   SKIP LOADING
+   ========================================= */
+
+document
+.getElementById("skipLoading")
+.addEventListener("click",function(){
+
+    loadingPage.classList.remove("show");
+    app.classList.remove("hidden");
+
+});
+
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+function openSidebar(){
+
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+
+}
+
+function closeSidebar(){
+
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+
+}
+
+document
+.getElementById("openMenu")
+.addEventListener("click",openSidebar);
+
+document
+.getElementById("closeMenu")
+.addEventListener("click",closeSidebar);
+
+overlay.addEventListener("click",closeSidebar);
+
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+document
+.querySelectorAll(".nav button")
+.forEach(button => {
+
+    button.addEventListener("click",function(){
+
+        const page = this.dataset.page;
+
+        document
+        .querySelectorAll(".page")
+        .forEach(section => {
+
+            section.classList.add("hidden");
+
+        });
+
+        document
+        .getElementById(page)
+        .classList.remove("hidden");
+
+        document
+        .querySelectorAll(".nav button")
+        .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        closeSidebar();
+
+    });
+
+});
+
+
+/* =========================================
+   MODE SELECTION
+   ========================================= */
+
+document
+.querySelectorAll(".mode")
+.forEach(button => {
+
+    button.addEventListener("click",function(){
+
+        document
+        .querySelectorAll(".mode")
+        .forEach(btn => btn.classList.remove("selected"));
+
+        this.classList.add("selected");
+
+        selectedMode = this.dataset.mode;
+
+        updateDynamicField();
+
+    });
+
+});
+
+
+function updateDynamicField(){
+
+    if(selectedMode === "Ban Group"){
+
+        dynamicField.innerHTML = `
+            <input
+                id="dynamicInput"
+                class="input"
+                type="url"
+                placeholder="Link grup untuk simulasi"
+            >
+        `;
+
+        return;
+    }
+
+    if(selectedMode === "RAT"){
+
+        dynamicField.innerHTML = `
+            <input
+                id="dynamicInput"
+                class="input"
+                type="url"
+                placeholder="URL simulasi"
+            >
+        `;
+
+        return;
+    }
+
+    dynamicField.innerHTML = "";
+
+}
+
+
+/* =========================================
+   SIMULATION
+   ========================================= */
+
+document
+.getElementById("simulate")
+.addEventListener("click",function(){
+
+    let value = targetInput.value.trim();
+
+    if(selectedMode === "Ban Group" ||
+       selectedMode === "RAT"){
+
+        const dynamic =
+            document.getElementById("dynamicInput");
+
+        if(!dynamic || !dynamic.value.trim()){
+
+            showModal(
+                "Data belum lengkap",
+                "Masukkan data simulasi terlebih dahulu."
+            );
+
+            return;
+        }
+
+        value = dynamic.value.trim();
+
+    }
+
+    if(!value){
+
+        showModal(
+            "Data belum lengkap",
+            "Masukkan target contoh sebelum menjalankan simulasi."
+        );
+
+        return;
+
+    }
+
+    this.textContent = "Running...";
+
+    setTimeout(()=>{
+
+        this.textContent = "Run Simulation";
+
+        showModal(
+            "BERHASIL!!",
+            `Simulasi "${selectedMode}" berhasil dijalankan secara lokal. Tidak ada tindakan berbahaya bagi  perangkat anda yang dilakukan.`
+        );
+
+    },1200);
+
+});
+
+
+/* =========================================
+   MODAL
+   ========================================= */
+
+function showModal(title,text){
+
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+
+    modalLayer.classList.add("show");
+
+}
+
+function closeModal(){
+
+    modalLayer.classList.remove("show");
+
+}
+
+document
+.getElementById("modalClose")
+.addEventListener("click",closeModal);
+
+document
+.getElementById("modalAction")
+.addEventListener("click",closeModal);
+
+modalLayer.addEventListener("click",function(e){
+
+    if(e.target === modalLayer){
+        closeModal();
+    }
+
+});
+
+
+/* =========================================
+   PASSWORD VISIBILITY
+   ========================================= */
+
+document
+.getElementById("togglePassword")
+.addEventListener("click",function(){
+
+    currentPasswordVisible =
+        !currentPasswordVisible;
+
+    if(currentPasswordVisible){
+
+        passwordValue.textContent =
+            CONFIG.password;
+
+        this.textContent = "Sembunyikan";
+
+    }else{
+
+        passwordValue.textContent =
+            "••••••••••";
+
+        this.textContent = "Tampilkan";
+
+    }
+
+});
+
+
+/* =========================================
+   PAIRING CODE
+   ========================================= */
+
+function generatePairing(){
+
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    let result = "";
+
+    for(let i=0;i<8;i++){
+
+        result +=
+            chars[Math.floor(Math.random()*chars.length)];
+
+    }
+
+    document
+    .getElementById("pairingCode")
+    .value = result;
+
+}
+
+document
+.getElementById("newPair")
+.addEventListener("click",generatePairing);
+
+generatePairing();
+
+
+/* =========================================
+   VIDEO PROTECTION
+   ========================================= */
+
+const dashboardVideo =
+    document.getElementById("dashboardVideo");
+
+dashboardVideo.addEventListener("pause",function(){
+
+    dashboardVideo.play().catch(()=>{});
+
+});
+
+dashboardVideo.addEventListener("ended",function(){
+
+    dashboardVideo.currentTime = 0;
+    dashboardVideo.play().catch(()=>{});
+
+});
+
+
+/* =========================================
+   BACKGROUND INTERNAL
+   ========================================= */
+
+/*
+   Untuk mengganti background tanpa mengubah
+   CSS utama, ubah nilai di bawah ini.
+
+   Contoh:
+   document.body.style.backgroundImage =
+       "url('background.jpg')";
+*/
+
+// document.body.style.backgroundImage =
+//     "url('background.jpg')";
+
+
+/* =========================================
+   PREVENT ACCIDENTAL VIDEO CONTROLS
+   ========================================= */
+
+dashboardVideo.controls = false;
+
+const loadingVideo =
+    document.getElementById("loadingVideo");
+
+loadingVideo.controls = false;
+
+
+/* =========================================
+   AUTO VIDEO RETRY
+   ========================================= */
+
+setInterval(()=>{
+
+    if(
+        !dashboardVideo.paused &&
+        dashboardVideo.readyState >= 2
+    ){
+        return;
+    }
+
+    if(!dashboardVideo.paused) return;
+
+    dashboardVideo.play().catch(()=>{});
+
+},1500);
+
+</script>
+
+</body>
+</html>
